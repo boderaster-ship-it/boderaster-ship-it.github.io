@@ -77,7 +77,7 @@ function header(){
 }
 setInterval(()=>{if($('clock'))$('clock').textContent=time(elapsed())},500);
 function frame(mode,art,html,focus='50% 50%'){
- stopClip();sceneId=mode;root.dataset.mode=mode;scene.style.backgroundImage='url("'+pic(art)+'")';scene.style.backgroundPosition=focus;
+ stopClip();sceneId=mode;root.dataset.mode=mode;root.dataset.art=art;delete root.dataset.capture;scene.style.backgroundImage='url("'+pic(art)+'")';scene.style.backgroundPosition=focus;
  stage.innerHTML=html;stage.scrollTop=0;stage.focus({preventScroll:true});header();$('note').classList.remove('visible');connectSpin();
 }
 function home(){
@@ -133,11 +133,11 @@ function cinema(key){
  playClip(name);
 }
 function roles(){
- frame('roles','palette',`<section class="roles enter"><div class="sectionLabel">Zehn Produkte pro Person</div><h1>Wen spielst du?</h1><div class="roleChoices">${[['cert','Der Neue','Certoro','Mit Smartphone und Certoro','phone'],['man','Der Ausbilder','Lagerleiter','Mit Kamera und Computer','camera']].map(([a,b,c,d,i])=>`<button data-go="${a}" class="role ${a==='man'?'m':''}"><span class="rolecopy"><span><span class="label">${b}</span><strong>${c}</strong><span class="muted">${d}</span></span><span class="pickmark">${ico(i,26)}</span></span></button>`).join('')}</div></section>`)
+ frame('roles','palette',`<section class="roles enter"><div class="sectionLabel">Zehn Produkte pro Person</div><h1>Wen spielst du?</h1><div class="roleChoices">${[['cert','Der Neue','Certoro','Mit der Certoro-App','phone'],['man','Der Ausbilder','Lagerleiter','Mit Kamera und Computer','camera']].map(([a,b,c,d,i])=>`<button data-go="${a}" class="role ${a==='man'?'m':''}"><img draggable="false" class="rolePic" aria-hidden="true" alt="" src="${pic('details')}"><span class="rolecopy"><span><span class="label">${b}</span><strong>${c}</strong><span class="muted">${d}</span></span><span class="pickmark">${ico(i,26)}</span></span></button>`).join('')}</div></section>`)
 }
 function camera(all){
  const label=all?'Palette fotografieren':'Foto aufnehmen';
- frame('camera',all?'palette':'halle',`<section class="capturePage"><button type="button" class="focus ${all?'all':''}" aria-label="${all?'Alle Produkte erfassen':'Standmixer fotografieren'}" data-go="snap"><i></i><i></i><i></i><i></i></button><h1>${all?'Alle zehn Produkte auf einem Foto':'Fotografiere den Standmixer.'}</h1>${btn('snap',label,'camera')}</section>`,all?'48% center':'52% center')
+ frame('camera',all?'palette':'halle',`<section class="capturePage"><button type="button" class="focus ${all?'all':''}" aria-label="${all?'Alle Produkte erfassen':'Standmixer fotografieren'}" data-go="snap"><i></i><i></i><i></i><i></i></button><h1>${all?'Alle zehn Produkte auf einem Foto':'Fotografiere den Standmixer.'}</h1>${btn('snap',label,'camera')}</section>`,all?'48% center':'52% center');root.dataset.capture=all?'all':'one'
 }
 function panel(art,label,heading,detail,body,focus){
  frame('task',art,`<section class="shelf"><div class="panel enter"><span class="sectionLabel">${label}</span><h1>${heading}</h1>${detail?'<p>'+detail+'</p>':''}${body}<div role="alert" id="error"></div></div></section>`,focus||'28% center')
@@ -171,7 +171,7 @@ function extras(){
  panel('lounge','Dein Auftrag · 10 Artikel','Was brauchst du zusätzlich?','Certoro befüllt Titel und Merkmale. Wähle die Extras für deine Angebote.',choices(addons,'addons')+btn('build','Angebote erstellen','phone'))
 }
 function shipping(){
- panel(state.role==='cert'?'lounge':'duo','Kontrolle abgeschlossen','Wohin mit den Angeboten?','Wähle mindestens ein Ziel. Die Übertragung an Shops wird im Spiel simuliert. Deine CSV-Datei kannst du anschließend herunterladen.',choices(channels,'channels')+btn('send','10 Angebote exportieren','bag')+btn('backReview','Zurück zur Prüfung','','textcontrol'));
+ panel(state.role==='cert'?'lounge':'lagerleiter','Kontrolle abgeschlossen','Wohin mit den Angeboten?','Wähle mindestens ein Ziel. Die Übertragung an Shops wird im Spiel simuliert. Deine CSV-Datei kannst du anschließend herunterladen.',choices(channels,'channels')+btn('send','10 Angebote exportieren','bag')+btn('backReview','Zurück zur Prüfung','','textcontrol'));
  stage.querySelector('[data-go=send]').disabled=!state.channels.length
 }
 const tabs=['Daten','Media','Markt','Angebot'],iconsTabs=['docs','media','price','bag'],tabScenes=['daten','media','markt','angebot'];
@@ -183,7 +183,7 @@ function proof(){
  <h1>${texts[i]}</h1>${blocks[i]}<span class="meta">Spielbeispiel · Artikel 1 von 10</span>${btn('phase',i===3?'Alle 10 Angebote prüfen':tabs[i+1]+' ansehen',i===3?'tick':'')}</div></section>`,'30% center');
  playClip(tabScenes[i],i>1?'54%':'66%')
 }
-function thumb(i){return `<span class="thumb" role="img" aria-label="${esc(products[i].name)}" style="background-image:url('${productImg(i)}');background-position:${anglePos(state.angles[i])}"></span>`}
+function thumb(i){return `<span class="thumb" aria-hidden="true" style="background-image:url('${productImg(i)}');background-position:${anglePos(state.angles[i])}"></span>`}
 function anglePos(n){return (n%6)*20+'% '+(Math.floor(n/6)/3*100)+'%'}
 function miniProduct(i,auto=false,studio=false){
  return `<div class="turntable ${studio?'studio':''}"><div role="slider" aria-label="${esc(products[i].name)} drehen" tabindex="0" aria-valuemin="0" aria-valuemax="345" aria-valuenow="${state.angles[i]*15}" class="spin" data-item="${i}" data-auto="${+auto}" style="background-image:url('${productImg(i)}');background-position:${anglePos(state.angles[i])}"></div><span class="angleTip">${ico('spin',17)} Zum Drehen ziehen</span></div>`
@@ -210,7 +210,7 @@ function productData(j){
  return `<div class="facts">${[['Artikelnummer',j.id],['Kategorie',j.cat],[j.attr,j.value],['Ausstattung',j.extra],['Zustand','Neu']].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')}</div>`
 }
 function row(j,mode){
- const active=j.i===state.item,done=state.done.includes(j.i);
+ const active=mode==='record'&&j.i===state.item,done=state.done.includes(j.i);
  return `<button type="button" class="listrow ${active?'active':''}" aria-pressed="${active}" data-go="${mode}" data-id="${j.i}">${thumb(j.i)}<span>${j.name}<small>${money(charge(j))}</small></span>${(done||state.viewed.includes(j.i))?ico('tick',17):''}</button>`
 }
 function review(change=false){
@@ -225,10 +225,10 @@ function review(change=false){
  if(tab===2)inner=`<h3>${extra('prices')?'Marktpreise im Vergleich':'Preis festlegen'}</h3>${chart(j)}<p class="muted">Wähle deinen Verkaufspreis.</p><div class="prices">${values(j).map(p=>`<button class="selectTile" data-go="price" data-value="${p}" aria-pressed="${p===charge(j)}">${money(p)}</button>`).join('')}</div>${extra('prices')?`<small>Preisspanne im Spiel · ${money(j.price)} bis ${money(j.price+10)}</small>`:''}`;
  if(tab===3)inner=`<div class="listing">${thumb(idx)}<div><span class="label">Verkaufsangebot</span><h3>${esc(title)}</h3><span>${money(charge(j))}</span></div></div><p>${esc(desc)}</p><p class="muted">${j.extra}</p><div class="state">${ico('tick')} Bereit zur Prüfung</div>${btn('edit','Angebot bearbeiten','edit','secondary')}`;
  const scroll=$('all')?.scrollTop||0;
- frame('work',isCert?'lounge':'duo',`<section class="workShell"><div class="workspace ${change?'':'enter'}">
+ frame('work',isCert?'lounge':'lagerleiter',`<section class="workShell"><div class="workspace ${change?'':'enter'}">
  <div class="workspaceTop"><div><div class="sectionLabel">${isCert?'Certoro':'Lagerleiter'} · 10 von 10</div><h1>Angebote prüfen</h1></div>${btn('shipping','Alle geprüft – fertig','tick')}</div>
  <div class="columns"><div class="list" id="all" aria-label="Alle zehn Produkte">${products.map(j=>row(j,'record')).join('')}</div><div class="inspect"><div class="productHeading">${thumb(idx)}<div><h2>${j.name}</h2><span class="muted small">${money(charge(j))} · Artikel ${idx+1} von 10</span></div></div><div class="tabs">${tabs.map((t,i)=>`<button data-go="tab" data-id="${i}" aria-pressed="${i===tab}" class="tab ${tab===i?'active':''}">${ico(iconsTabs[i],18)}${t}</button>`).join('')}</div><div class="inspectBody">${inner}</div></div></div></div></section>`,isCert?'13% 48%':'45% 44%');
- $('all').scrollTop=scroll;if(change)$('all').querySelector('.active')?.scrollIntoView({block:'nearest',inline:'nearest'});keep()
+ $('all').scrollTop=scroll;if(change||idx)$('all').querySelector('.active')?.scrollIntoView({block:'nearest',inline:'nearest'});keep()
 }
 function editForm(j,manual=false){
  return `<form id="editForm" class="oplist"><label>Titel<input name="title" value="${esc(state.manual[j.i]?.title||(!manual?j.title:''))}" placeholder="${j.name} · ${j.value} · Neu" required minlength="4" maxlength="85"></label><label>Beschreibung<textarea name="desc" placeholder="Zustand und Ausstattung" required minlength="5" maxlength="240">${esc(state.manual[j.i]?.desc||(!manual?j.desc:''))}</textarea></label><div class="row spread">${btn('fill','Textbaustein einsetzen','docs','textcontrol')}<button class="primary" type="submit">Speichern</button></div></form>`
@@ -251,7 +251,7 @@ function manual(){
  if(step===5){title='Marktpreise vergleichen';desc='Übernimm den günstigsten Preis aus den drei Shops.';html=chart(j)+options([money(j.price+10),money(j.price),money(j.price+4)],money(j.price),'nextManual','Vergleiche die drei Eurobeträge.')}
  if(step===6){title='Angebotsbild wählen';desc='Welche Ansicht soll im Shop erscheinen?';html=miniProduct(j.i,false,true)+btn('nextManual','Ansicht übernehmen','media')}
  if(step===7){title='Vor dem Export';desc='Kontrolliere die Angaben des Spielartikels.';html=`<div class="lineitem fact">${thumb(j.i)}<span><b>${esc(state.manual[j.i]?.title)}</b><br>${money(j.price)}</span></div><label class="verify"><input type="checkbox" id="checkDone"> Produktdaten und Pflichtangaben geprüft</label>`+btn('complete','Angebot anlegen','tick')}
- panel('duo',lead,title,desc,`<div class="progress manualProgress" aria-label="Schritt ${step+1} von 8">${Array.from({length:8},(_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div>`+html,'62% center')
+ panel('lagerleiter',lead,title,desc,`<div class="progress manualProgress" aria-label="Schritt ${step+1} von 8">${Array.from({length:8},(_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div>`+html,'62% center')
 }
 function results(){
  stopTime();write('run','');
@@ -262,7 +262,7 @@ function results(){
  <div class="row spread">${btn('againRole','Rolle wechseln','replay','textcontrol')}${btn('home','Hauptmenü','home','textcontrol')}</div>`,'25% center');root.dataset.mode='result';sceneId='result';header()
 }
 function csv(){
- const line=arr=>arr.map(x=>{let s=String(x);if(/^[\s]*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}).join(';');
+ const line=arr=>arr.map(x=>{let s=String(x).replace(/[\r\n]+/g,' ');if(/^[\s]*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}).join(';');
  const rows=[line(['Spielartikel','Titel','Kategorie','Merkmal','Wert','Beschreibung','Preis (EUR)','Zustand','Bildwinkel','Simulierte Kanäle']),...products.map(j=>line([j.id,state.manual[j.i]?.title||j.title,j.cat,j.attr,j.value,state.manual[j.i]?.desc||j.desc,charge(j).toFixed(2).replace('.',','),'Neu',state.angles[j.i]*15,state.channels.join(', ')]))];
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+rows.join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='Certoro-Spielangebote.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),15000)
 }

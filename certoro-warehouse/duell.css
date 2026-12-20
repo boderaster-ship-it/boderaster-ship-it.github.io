@@ -77,9 +77,8 @@ h1{font-size:clamp(2rem,4vw,4.6rem)}h2{font-size:clamp(1.7rem,2.4vw,2.7rem)}h3{f
 .roles h1{margin:12px 0 clamp(18px,3.5vh,40px);font-size:clamp(2rem,3.7vw,4.4rem);text-align:center}
 .roleChoices{display:grid;gap:clamp(16px,2vw,36px);grid-template-columns:repeat(2,1fr);width:min(100%,1120px,146vh)}
 .role{border:1.5px solid #ffffff46;display:flex;position:relative;isolation:isolate;align-items:flex-end;min-height:clamp(260px,52vh,570px);border-radius:26px;overflow:hidden;background-color:#21182c;box-shadow:0 24px 60px #0602116b}
-.role:before,.role:after{content:'';position:absolute;inset:0;z-index:-2}
-.role:before{background-image:url("media/details.jpg");background-size:200% 200%;background-position:0 100%;background-repeat:no-repeat}
-.role.m:before{background-position:100% 100%}
+.role:after{content:'';position:absolute;inset:0;z-index:-2}
+.rolePic{position:absolute;width:200%;height:200%;object-fit:cover;bottom:0;left:0;object-position:25% 75%;z-index:-2;pointer-events:none}.m .rolePic{left:auto;right:0;object-position:75% 75%}
 .role:after{background:linear-gradient(0deg,#170d25 1%,#170e24c9 24%,transparent 64%);z-index:-1}
 .rolecopy{padding:clamp(20px,2.6vw,40px);width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .rolecopy strong{font-size:clamp(1.85rem,2.85vw,3.4rem);letter-spacing:-.044em;display:block;margin:7px 0}
@@ -277,11 +276,9 @@ textarea{resize:vertical;min-height:110px}
  .focus,.focus.all{top:44%;height:34vh;width:38vw}.capturePage h1{font-size:1.25rem}.capturePage .primary{min-height:44px;padding:10px 20px;margin-top:10px}
  .workShell{height:auto;min-height:100%}.workspace{height:520px}.list{max-height:350px}.spin{height:165px}
 }
-@media(max-width:390px){#top .brand{font-size:1.12rem}.tools{gap:6px}.round{width:36px;height:36px}.hud{font-size:.79rem;gap:6px;padding-inline:7px}#top{gap:5px}.optiongrid{grid-template-columns:1fr}.endactions{flex-direction:column}.endactions>*{width:100%}.entryBox{width:95%}}
+@media(max-width:390px){#top .brand{font-size:1.12rem}.tools{gap:6px}.round{width:36px;height:36px}.hud{font-size:.79rem;gap:6px;padding-inline:7px}#top{gap:5px}.selectTile{font-size:.875rem;gap:4px;padding-inline:8px}.selectTile .check{width:17px;height:17px}.endactions .primary,.endactions .secondary{font-size:.9rem;min-height:44px;padding-inline:7px;gap:6px}.entryBox{width:95%}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 @media print{body,html{height:auto;overflow:auto;background:white;color:black}#set{display:none}#sheet{display:grid;gap:20px;padding:12mm}#sheet .thumb{height:250px;print-color-adjust:exact;-webkit-print-color-adjust:exact}#sheet .facts span{color:#252231}}
-.role{container-type:size}
-.role:before{width:max(100cqw,177.8cqh);height:max(100cqh,56.25cqw);left:50%;top:50%;transform:translate(-50%,-50%);right:auto;bottom:auto}
 .panel label,.inspectBody .textcontrol{white-space:normal}
 @media (max-aspect-ratio:4/5){
  [data-mode=cinema] #film{object-fit:contain;background:transparent;top:calc(var(--head) + 10px);height:calc(100% - var(--head) - 252px)}
@@ -292,3 +289,36 @@ textarea{resize:vertical;min-height:110px}
  [data-mode=cinema][data-clip=handy] #film{object-position:64% center!important}
  [data-mode=cinema][data-clip=pruefen] #film{object-position:60% center!important}
 }
+[data-mode=camera]{--aim:min(106dvh,max(100dvh,56.25vw));--cy:45dvh}
+[data-mode=camera] #scene{background-size:calc(var(--aim)*1.77778) var(--aim);background-position:50% calc(var(--cy) - var(--aim)*.695)!important}
+[data-mode=camera] #shade{background:linear-gradient(180deg,#10091ad6,transparent 23%,transparent 59%,#120c1ef7 77%,#120c1e 82%)}
+[data-mode=camera] .focus{top:var(--cy);left:calc(50% + var(--aim)*.033);width:min(82vw,calc(var(--aim)*.34));height:calc(var(--aim)*.54)}
+[data-capture=all] #scene{background-position:50% calc(var(--cy) - var(--aim)*.56)!important}
+[data-capture=all] .focus.all{height:calc(var(--aim)*.49);width:min(94vw,calc(var(--aim)*.636));left:49.4%}
+@media(min-width:761px) and (min-aspect-ratio:4/5){
+ [data-mode=proof] #film{width:62%;object-position:48% 50%!important;mask-image:linear-gradient(to right,#000 86%,transparent)}
+ [data-mode=proof][data-clip=angebot] #film{object-position:96% 50%!important}
+ [data-mode=work][data-art=lounge] #scene{background-position:calc(0% - 15vw) 50%!important}
+ [data-mode=work][data-art=lagerleiter] #scene{background-position:calc(0% - 10vw) 50%!important}
+ [data-mode=work] #shade{background:linear-gradient(90deg,transparent 10%,#140d22d1 55%,#130d20 84%),linear-gradient(0deg,#08041491,transparent 26%,transparent 80%,#150e27b3)}
+ .list{gap:5px;grid-template-rows:repeat(10,minmax(45px,1fr))}
+ .listrow{padding-block:3px;min-height:44px}
+ .listrow .thumb{height:min(40px,5vh)}
+}
+@media(max-aspect-ratio:4/5){
+ [data-mode=camera]{--aim:min(77dvh,145vw);--cy:51dvh}
+ [data-mode=camera] #shade{background:linear-gradient(180deg,#130d20 0%,#130d2040 17%,transparent 35%,transparent 58%,#130d20 72%)}
+ [data-capture=all] #shade{background:linear-gradient(180deg,#130d20 3%,transparent 30%,transparent 65%,#130d20 81%)}
+ [data-mode=cinema] #film{height:min(79vw,calc(100% - var(--head) - 232px));width:100%;top:calc((100% + var(--head) - 236px)/2);transform:translateY(-50%);object-fit:cover;background:#10091e}
+ [data-mode=cinema][data-clip=idee] #film,[data-mode=cinema][data-clip=handy] #film,[data-mode=cinema][data-clip=pruefen] #film,[data-mode=cinema][data-clip=suche] #film{height:calc(100% - var(--head) - 236px)}
+ [data-mode=proof] .shelf{padding-top:27dvh}
+ .proof .spin{height:clamp(135px,20dvh,225px)}
+ .proof h1{font-size:clamp(1.43rem,6.3vw,2rem)}
+ [data-mode=task] .shelf{padding-top:17dvh}
+ .optiongrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .optiongrid .selectTile{font-size:.88rem;min-width:0;padding:10px 8px;gap:4px;overflow-wrap:anywhere}
+ [data-mode=task][data-art=lagerleiter] #scene{background-position:19% 0!important}
+ .role{min-height:clamp(170px,30dvh,336px)}
+}
+@media(max-width:366px){.optiongrid{grid-template-columns:1fr}#top .brand{font-size:0}#top .brand svg{width:31px;height:31px}.endactions{flex-direction:column}.endactions>*{width:100%}}
+@media(max-aspect-ratio:4/5) and (max-height:740px){.panel{gap:11px;padding:15px}.panel h1{font-size:1.55rem}.steps span{font-size:.81rem}.panel .primary{min-height:46px}.panel .chart{gap:10px}.proof .spin{height:130px}}
